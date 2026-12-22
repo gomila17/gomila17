@@ -1,96 +1,241 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" width="900" height="480" role="img" aria-label="Arquitectura de mi homelab: Internet, Cloudflare Tunnel, Nginx Proxy Manager y stacks de Docker gestionados con Portainer, dentro de Proxmox">
+<svg class="hl-svg" width="900" height="520" viewBox="0 0 900 520" role="img" aria-labelledby="hlw-t hlw-d" xmlns="http://www.w3.org/2000/svg">
+  <title id="hlw-t">Arquitectura de mi homelab</title>
+  <desc id="hlw-d">Diagrama de flujo de izquierda a derecha. Internet llega por un Cloudflare Tunnel, que sale desde una LXC dentro de un único servidor Proxmox, hasta Nginx Proxy Manager, que reparte el tráfico a los stacks Docker de una VM (n8n, Logbook, Pulse y openGym), gestionados con Portainer. Una segunda vía, Tailscale, da acceso VPN a la red local mediante una LXC subnet router. Junto a ellos hay una LXC con esta web, que también llega por el túnel, y otras dos solo en red local: AdGuard Home y el panel homepanel. Fuera del servidor, un móvil Android reutilizado vigila que el servidor responde. No hay puertos de entrada abiertos y el servidor está detrás de CG-NAT.</desc>
+  <style>
+:root{
+  color-scheme:light;
+
+  
+  --bg:#EDEDED;            
+  --bg-2:#F6F6F4;          
+  --plane:#E2E5EF;         
+  --card:#FBFBFA;          
+  --card-2:#F2F2F0;        
+  --line:#A9AFC2;          
+  --rule:#C3C7D3;          
+  --edge:rgba(32,42,66,.10); 
+
+  
+  --text:#202A42;
+  --muted:#4A5470;         
+  --accent:#526DE5;        
+  --accent-ink:#3A51C6;    
+  --wash:#D9DFF8;          
+  --on-accent:#FFFFFF;     
+  --primary-bg:#3A51C6;    
+  --violet:#6639BA;        
+  --focus:#3A51C6;         
+
+  
+  --ok:#1A7F37;
+  --warn:#8A5A00;
+  --orange:#B3470A;
+
+  
+  --grid:rgba(32,42,66,.07);       
+  --dot:rgba(32,42,66,.2);         
+  --ghost:rgba(82,109,229,.22);    
+  --hero-bg:linear-gradient(180deg,#E1E5F3 0%,#E8E9EF 55%,#EDEDED 100%);
+  --orb-1:rgba(82,109,229,.12);    
+  --orb-2:rgba(102,57,186,.09);
+  --plane-wash:rgba(82,109,229,.13); 
+  --net-op:.5;                     
+  --sweep:rgba(82,109,229,.12);    
+
+  
+  --band-bg:#E2E5EF;
+  --band-fg:#202A42;
+  --band-muted:#4A5470;
+  --band-label:#3A51C6;
+  --band-primary:#3A51C6;
+  --band-on-primary:#FFFFFF;
+
+  
+  --disc:linear-gradient(165deg,#6179E8 0%,#526DE5 45%,#3A51C6 100%);
+  --cut-filter:drop-shadow(0 2px 3px rgba(32,42,66,.28));
+
+  
+  --head-bg:rgba(237,237,237,.97);
+
+  
+  --shadow:0 1px 0 rgba(32,42,66,.05),0 12px 30px -20px rgba(32,42,66,.35);
+
+  
+
+  
+  --sans:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,SFMono-Regular,"Cascadia Code",Menlo,Consolas,monospace;
+  --fs-body:1.0625rem;                  
+  --lh-body:1.65;
+  --fs-hero:clamp(2.15rem,8.5vw,4rem);  
+  --fs-h2:clamp(1.6rem,5vw,2.2rem);     
+  --fs-sub:1.2rem;                      
+
+  
+  --wrap:60rem;            
+  --gutter:16px;           
+  --measure:64ch;          
+  --hh:64px;               
+
+  
+  --r-xs:3px;              
+  --r-sm:4px;              
+  --r-btn:6px;             
+  --r-aside:10px;          
+  --r-card:12px;           
+  --r-fig:14px;            
+  --r-pill:999px;          
+
+  
+  --ease:cubic-bezier(.16,1,.3,1);      
+  --pop:cubic-bezier(.34,1.56,.64,1);   
+  --dur-fast:.2s;          
+  --dur-micro:.3s;         
+  --dur-fade:.35s;         
+  --dur-state:.45s;        
+  --dur-slow:.6s;          
+  --dur-enter:.9s;         
+}
+:root{
+  color-scheme:dark;
+  --bg:#0d1117;
+  --bg-2:#111827;
+  --plane:#111827;
+  --card:#21262d;
+  --card-2:#161b22;
+  --line:#30363d;
+  --rule:#30363d;
+  --edge:rgba(255,255,255,.06);
+  --text:#e6edf3;
+  --muted:#9aa4b0;
+  --accent:#58a6ff;
+  --accent-ink:#58a6ff;
+  --wash:rgba(88,166,255,.14);
+  --on-accent:#0d1117;
+  --primary-bg:#58a6ff;
+  --violet:#a78bfa;
+  --focus:#79c0ff;
+  --ok:#3fb950;
+  --warn:#d29922;
+  --orange:#f0883e;
+  --grid:rgba(255,255,255,.06);
+  --dot:rgba(255,255,255,.15);
+  --ghost:rgba(88,166,255,.2);
+  --hero-bg:linear-gradient(135deg,#0d1117,#141a35 55%,#221640);
+  --orb-1:rgba(88,166,255,.17);
+  --orb-2:rgba(139,108,240,.22);
+  --plane-wash:rgba(88,166,255,.08);
+  --net-op:.6;
+  --sweep:rgba(88,166,255,.12);
+  --band-bg:#161b22;
+  --band-fg:#e6edf3;
+  --band-muted:#9aa4b0;
+  --band-label:#58a6ff;
+  --band-primary:#58a6ff;
+  --band-on-primary:#0d1117;
+  --disc:linear-gradient(165deg,#2A4C8C 0%,#22397A 50%,#2B2066 100%);
+  --cut-filter:brightness(.9) drop-shadow(0 2px 4px rgba(0,0,0,.45));
+  --head-bg:rgba(13,17,23,.96);
+  --shadow:none;
+}
+.hl-svg text{font-family:var(--sans,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif)}
+.hl-panel{fill:var(--card);stroke:var(--line);stroke-width:1}
+.hl-t{font-size:14px;font-weight:600;fill:var(--text)}
+.hl-s{font-size:12px;fill:var(--muted)}
+.hl-m{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace)!important;font-size:11.5px;fill:var(--muted)}
+.hl-c{font-family:var(--mono,ui-monospace,SFMono-Regular,Menlo,Consolas,monospace)!important;font-size:13px;font-weight:700;fill:var(--text)}
+.hl-box{fill:var(--card-2);stroke-width:1.8}
+.hl-chip{fill:var(--card);stroke-width:1.4}
+.hl-frame{fill:none;stroke-width:1.6;stroke-dasharray:4 6}
+.hl-line{fill:none;stroke:var(--muted);stroke-width:1.4;opacity:.6}
+.hl-dash{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:3 4;opacity:.8}
+.hl-arrow{fill:var(--muted)}
+.s-acc{stroke:var(--accent)}.s-vio{stroke:var(--violet)}.s-ok{stroke:var(--ok)}.s-org{stroke:var(--orange)}.s-mut{stroke:var(--line)}
+.f-org{fill:var(--orange)}.f-acc{fill:var(--accent)}
+text.f-acc{fill:var(--accent-ink)} .f-vio{fill:var(--violet)}.f-ok{fill:var(--ok)}
+</style>
   <defs>
-    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#161b22"/>
-      <stop offset="1" stop-color="#0d1117"/>
-    </linearGradient>
-    <filter id="soft" x="-20%" y="-20%" width="140%" height="140%">
-      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity="0.45"/>
-    </filter>
-    <style>
-      .t { font-family: 'Segoe UI', Arial, sans-serif; fill: #e6edf3; font-size: 15px; font-weight: 600; }
-      .s { font-family: 'Segoe UI', Arial, sans-serif; fill: #8b949e; font-size: 12px; }
-      .m { font-family: 'Courier New', monospace; fill: #8b949e; font-size: 12px; }
-      .c { font-family: 'Courier New', monospace; fill: #e6edf3; font-size: 13px; font-weight: 700; }
-      .box { fill: #161b22; stroke-width: 1.8; filter: url(#soft); }
-      .chip { fill: #0d1117; stroke-width: 1.4; }
-      .flow { fill: none; stroke-width: 2.2; stroke-dasharray: 7 7; animation: dash 1.2s linear infinite; }
-      @keyframes dash { to { stroke-dashoffset: -14; } }
-    </style>
+    <marker id="hlw-ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="hl-arrow" d="M0 0L10 5L0 10z"/></marker>
   </defs>
+  <rect class="hl-panel" x="0.5" y="0.5" width="899" height="519" rx="14"/>
 
-  <rect width="900" height="480" rx="18" fill="url(#panel)"/>
+  <g class="hl-g" style="--i:0">
+  <rect class="hl-frame s-org" x="200" y="24" width="676" height="470" rx="16"/>
+  <text class="hl-t f-org" x="220" y="50">Proxmox VE</text>
+  <text class="hl-m" x="312" y="50">un solo servidor físico · sin puertos abiertos · detrás de CG-NAT</text>
+  </g>
 
-  <!-- Proxmox -->
-  <rect x="205" y="30" width="670" height="420" rx="16" fill="none" stroke="#E57000" stroke-width="1.5" stroke-dasharray="3 6" opacity="0.8"/>
-  <text x="225" y="54" class="t" style="fill:#E57000">Proxmox VE</text>
-  <text x="315" y="54" class="s">un solo servidor · sin puertos abiertos</text>
+  <g class="hl-g" style="--i:1">
+  <rect class="hl-box s-mut" x="24" y="100" width="120" height="190" rx="14"/>
+  <text class="hl-t" x="84" y="128" text-anchor="middle">Internet</text>
+  <text class="hl-s" x="84" y="147" text-anchor="middle">visitantes</text>
+  <path class="hl-dash" d="M40 190H128"/>
+  <text class="hl-t" x="84" y="226" text-anchor="middle">Mis equipos</text>
+  <text class="hl-s" x="84" y="245" text-anchor="middle">fuera de casa</text>
+  </g>
 
-  <!-- Internet -->
-  <rect class="box" x="25" y="165" width="145" height="90" rx="14" stroke="#58a6ff"/>
-  <text x="97" y="205" class="t" text-anchor="middle">Internet</text>
-  <text x="97" y="225" class="s" text-anchor="middle">*.gomila.dev</text>
+  <g class="hl-g" style="--i:2">
+  <rect class="hl-box s-acc" x="225" y="90" width="134" height="80" rx="14"/>
+  <text class="hl-t" x="292" y="123" text-anchor="middle">Cloudflare Tunnel</text>
+  <text class="hl-s" x="292" y="142" text-anchor="middle">LXC · solo saliente</text>
+  <text class="hl-m" x="292" y="159" text-anchor="middle">tras CG-NAT</text>
+  <rect class="hl-box s-vio" x="225" y="215" width="134" height="80" rx="14"/>
+  <text class="hl-t" x="292" y="248" text-anchor="middle">Tailscale</text>
+  <text class="hl-s" x="292" y="267" text-anchor="middle">LXC · subnet router</text>
+  <text class="hl-m" x="292" y="284" text-anchor="middle">VPN sin puertos</text>
+  <rect class="hl-box s-mut" x="225" y="312" width="134" height="52" rx="12"/>
+  <text class="hl-t" x="292" y="334" text-anchor="middle">AdGuard Home</text>
+  <text class="hl-s" x="292" y="352" text-anchor="middle">DNS de casa · LXC</text>
+  <rect class="hl-box s-mut" x="225" y="372" width="134" height="52" rx="12"/>
+  <text class="hl-t" x="292" y="394" text-anchor="middle">homepanel</text>
+  <text class="hl-s" x="292" y="412" text-anchor="middle">solo red local · LXC</text>
+  <rect class="hl-box s-acc" x="225" y="432" width="134" height="52" rx="12"/>
+  <text class="hl-t" x="292" y="454" text-anchor="middle">Web CV</text>
+  <text class="hl-s" x="292" y="472" text-anchor="middle">LXC · Web propia</text>
+  </g>
 
-  <!-- LXC cloudflared -->
-  <rect class="box" x="225" y="165" width="130" height="90" rx="14" stroke="#F38020"/>
-  <text x="290" y="200" class="t" text-anchor="middle">Cloudflare Tunnel</text>
-  <text x="290" y="220" class="s" text-anchor="middle">LXC cloudflared</text>
-  <text x="290" y="239" class="m" text-anchor="middle">tras CG-NAT</text>
+  <g class="hl-g" style="--i:3">
+  <rect class="hl-frame s-acc" x="390" y="64" width="470" height="278" rx="14"/>
+  <text class="hl-t f-acc" x="410" y="88">VM Docker</text>
+  <text class="hl-m" x="488" y="88">Debian + Docker</text>
+  <rect class="hl-box s-vio" x="410" y="100" width="130" height="60" rx="12"/>
+  <text class="hl-t" x="475" y="125" text-anchor="middle">Proxy inverso</text>
+  <text class="hl-s" x="475" y="144" text-anchor="middle">Nginx Proxy Manager</text>
+  <rect class="hl-box s-acc" x="570" y="100" width="272" height="130" rx="12"/>
+  <text class="hl-t" x="586" y="124">Stacks</text>
+  <text class="hl-m" x="640" y="124">un compose por servicio</text>
+  <rect class="hl-chip s-acc" x="586" y="138" width="74" height="38" rx="8"/>
+  <text class="hl-c" x="623" y="162" text-anchor="middle">n8n</text>
+  <rect class="hl-chip s-acc" x="669" y="138" width="74" height="38" rx="8"/>
+  <text class="hl-c" x="706" y="162" text-anchor="middle">Logbook</text>
+  <rect class="hl-chip s-acc" x="752" y="138" width="74" height="38" rx="8"/>
+  <text class="hl-c" x="789" y="162" text-anchor="middle">openGym</text>
+  <rect class="hl-chip s-acc" x="586" y="186" width="74" height="38" rx="8"/>
+  <text class="hl-c" x="623" y="210" text-anchor="middle">Pulse</text>
+  <rect class="hl-chip s-mut" x="669" y="186" width="157" height="38" rx="8" stroke-dasharray="4 4"/>
+  <text class="hl-m" x="747" y="210" text-anchor="middle">… y más</text>
+  <rect class="hl-box s-acc" x="410" y="260" width="432" height="62" rx="12"/>
+  <text class="hl-t" x="626" y="288" text-anchor="middle">Portainer</text>
+  <text class="hl-s" x="626" y="307" text-anchor="middle">despliega y gestiona cada stack</text>
+  <path class="hl-dash" d="M706 260V230"/>
+  <text class="hl-s" x="410" y="376">Un solo nodo físico, sin RAID ni</text>
+  <text class="hl-s" x="410" y="394">redundancia de hardware.</text>
+  </g>
 
-  <!-- LXC AdGuard -->
-  <rect class="box" x="225" y="290" width="130" height="62" rx="12" stroke="#3fb950"/>
-  <text x="290" y="318" class="t" text-anchor="middle">AdGuard Home</text>
-  <text x="290" y="338" class="s" text-anchor="middle">DNS de la casa · LXC</text>
+  <g class="hl-g" style="--i:4">
+  <rect class="hl-box s-ok" x="24" y="345" width="120" height="110" rx="14"/>
+  <text class="hl-t" x="84" y="376" text-anchor="middle">Móvil Android</text>
+  <text class="hl-s" x="84" y="396" text-anchor="middle">monitor</text>
+  <text class="hl-s" x="84" y="413" text-anchor="middle">independiente</text>
+  <text class="hl-m" x="84" y="437" text-anchor="middle">otro hardware</text>
+  <text class="hl-m" x="84" y="486" text-anchor="middle">vigila al vigilante</text>
+  </g>
 
-  <!-- LXC homepanel -->
-  <rect class="box" x="225" y="365" width="130" height="62" rx="12" stroke="#d29922"/>
-  <text x="290" y="393" class="t" text-anchor="middle">homepanel</text>
-  <text x="290" y="413" class="s" text-anchor="middle">dashboard · solo LAN</text>
-
-  <!-- VM docker-host -->
-  <rect x="385" y="70" width="470" height="360" rx="14" fill="#0f141b" stroke="#2496ED" stroke-width="1.5" stroke-dasharray="3 6"/>
-  <text x="405" y="96" class="t" style="fill:#2496ED">VM docker-host</text>
-  <text x="520" y="96" class="s">Debian + Docker</text>
-
-  <!-- NPM -->
-  <rect class="box" x="405" y="165" width="120" height="90" rx="14" stroke="#a371f7"/>
-  <text x="465" y="200" class="t" text-anchor="middle">NPM</text>
-  <text x="465" y="220" class="s" text-anchor="middle">Nginx Proxy Manager</text>
-  <text x="465" y="239" class="m" text-anchor="middle">por subdominio</text>
-
-  <!-- Panel de stacks -->
-  <rect x="555" y="110" width="285" height="190" rx="12" fill="#161b22" stroke="#2496ED" stroke-width="1.8" filter="url(#soft)"/>
-  <text x="572" y="132" class="t">Stacks</text>
-  <text x="624" y="132" class="s">un compose por servicio</text>
-
-  <rect class="chip" x="570" y="146" width="120" height="40" rx="8" stroke="#2496ED"/>
-  <text x="630" y="171" class="c" text-anchor="middle">opengym</text>
-  <rect class="chip" x="705" y="146" width="120" height="40" rx="8" stroke="#2496ED"/>
-  <text x="765" y="171" class="c" text-anchor="middle">vikunja</text>
-
-  <rect class="chip" x="570" y="196" width="120" height="40" rx="8" stroke="#EA4B71"/>
-  <text x="630" y="221" class="c" text-anchor="middle">n8n</text>
-  <rect class="chip" x="705" y="196" width="120" height="40" rx="8" stroke="#2496ED"/>
-  <text x="765" y="221" class="c" text-anchor="middle">gomila.dev</text>
-
-  <rect class="chip" x="570" y="246" width="255" height="40" rx="8" stroke="#30363d" stroke-dasharray="4 4"/>
-  <text x="697" y="271" class="m" text-anchor="middle">… y lo que vaya llegando</text>
-
-  <!-- Portainer -->
-  <rect class="box" x="405" y="335" width="435" height="64" rx="12" stroke="#13bef9"/>
-  <text x="622" y="363" class="t" text-anchor="middle">Portainer</text>
-  <text x="622" y="383" class="s" text-anchor="middle">despliega y gestiona cada stack</text>
-  <path d="M697 335 V300" stroke="#13bef9" stroke-width="1.6" stroke-dasharray="3 4" fill="none"/>
-
-  <!-- flujos animados -->
-  <path class="flow" d="M170 210 H225" stroke="#58a6ff"/>
-  <path class="flow" d="M355 210 H405" stroke="#F38020"/>
-  <path class="flow" d="M525 210 H555" stroke="#a371f7"/>
-
-  <!-- paquete que recorre el camino -->
-  <circle r="5" fill="#ffffff">
-    <animateMotion dur="3.6s" repeatCount="indefinite" path="M25 210 H225 H355 H405 H525 H555 H600"/>
-  </circle>
-
-  <text x="450" y="472" class="m" text-anchor="middle">Mi servidor de casa, de punta a punta</text>
-</svg>
+  <g class="hl-g" style="--i:5">
+  <path class="hl-line" d="M144 130H223" marker-end="url(#hlw-ar)"/>
+  <path class="hl-line" d="M359 130H408" marker-end="url(#hlw-ar)"/>
+  <path class="hl-line" d="M540 130H568" marker-end="url(#hlw-ar)"/>
+  <path class="hl-line" d="M144 255H223" marker-end="url(#hlw-ar)"/>
+  <path class="hl-line" d="M144 400H198" marker-end="url(#hlw-ar)"/>
+  </g>
+  </svg>
